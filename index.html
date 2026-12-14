@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10294b">
+  <title>Mixed Type Essay · Classroom Edition</title>
+  <style>
+    :root{--navy:#10294b;--navy-2:#173a66;--blue:#2865e8;--ink:#203752;--muted:#77879a;--line:#d6e0ec;--pale:#eef5ff;--white:#fff;--scale:1}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f5f8fc}
+    body{font-size:calc(16px * var(--scale))}.app{min-height:100vh;display:flex;flex-direction:column}
+    button,select,input{font:inherit}button,select{cursor:pointer}
+    .topbar{min-height:112px;background:var(--navy);color:#f7fbff;display:flex;align-items:center;gap:22px;padding:18px 2.2%;box-shadow:0 4px 16px #10294b20}
+    .brand{display:flex;align-items:center;gap:24px;min-width:390px;flex:1}.brand-mark{width:78px;height:78px;border:1px solid #8ca7c7;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#e8f1ff;flex:none}.brand-copy{min-width:0}.brand-title{font-weight:850;letter-spacing:.095em;font-size:clamp(17px,1.65vw,28px);white-space:nowrap}.brand-subtitle{margin-top:18px;font-size:clamp(12px,1.15vw,18px);letter-spacing:.025em;color:#dae7f7;white-space:nowrap}
+    .toolbar{display:flex;align-items:center;gap:12px}.timer{font-size:clamp(22px,2.1vw,38px);font-variant-numeric:tabular-nums;font-weight:850;min-width:110px;text-align:center}.control{height:68px;padding:0 18px;border:1px solid #58799d;background:#1b3b63;color:white;border-radius:19px;font-size:clamp(14px,1.15vw,21px);font-weight:750;white-space:nowrap;box-shadow:inset 0 1px #ffffff12;transition:background .15s,transform .15s}.control:hover{background:#254a77}.control:active,.nav-btn:active{transform:translateY(1px)}.control.icon{min-width:64px;padding:0 14px;font-size:24px}.control.start{min-width:126px}.control.full{padding:0 20px}
+    .workspace{flex:1;display:flex;justify-content:center;padding:clamp(18px,4vh,42px) 24px 116px}.lesson-card{width:min(1120px,100%);min-height:390px;border:1px solid #e0e8f2;border-radius:24px;background:#fff;box-shadow:0 12px 40px #193b6410;padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.16em;color:#5780b4;text-transform:uppercase}.slide-title{margin:18px 0 8px;font-size:clamp(28px,4vw,46px);line-height:1.12;color:var(--navy);font-weight:850}.slide-placeholder{color:#8594a7;font-size:16px;max-width:600px;line-height:1.6}.blank-canvas{width:min(720px,100%);height:132px;margin-top:28px;border:1px dashed #bdcde0;border-radius:18px;background:linear-gradient(135deg,#f8fbff,#f2f7fd);display:grid;place-items:center;color:#97a7b9;font-size:14px}
+    .utility-panel{display:none;position:fixed;z-index:8;right:24px;bottom:104px;width:min(390px,calc(100vw - 32px));padding:20px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 44px #10294b26}.utility-panel.open{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;color:var(--navy)}.panel-close{border:0;background:transparent;color:#62758b;font-size:23px}.panel-body{font-size:14px;line-height:1.55;color:#687b91}.panel-actions{display:flex;align-items:center;gap:9px;margin-top:15px}.panel-actions input{width:78px;padding:8px;border:1px solid var(--line);border-radius:9px}.panel-actions button{padding:9px 14px;border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:700}.team-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.team-chip{padding:7px 11px;border-radius:999px;background:#edf4ff;font-size:13px;font-weight:700}.menu-list{display:grid;gap:8px}.menu-item{padding:10px 12px;text-align:left;border:1px solid #e0e8f2;border-radius:10px;background:#f8fbff;color:var(--ink);font-weight:650}
+    .lesson-card.warmup-active{align-items:stretch;justify-content:flex-start;text-align:left}.warmup-active .eyebrow,.warmup-active .slide-title,.warmup-active .slide-placeholder{text-align:center;align-self:center}.warmup-active .slide-title{margin-top:10px}.warmup-active .slide-placeholder{margin:0 0 12px}.warmup-grid{width:100%;max-width:1000px;max-height:calc(100vh - 360px);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:auto;padding:4px 4px 16px}.warmup-question{padding:18px;border:1px solid #dce7f3;border-radius:16px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 5px 16px #193b640a}.warmup-question p{margin:0 0 12px;color:var(--navy);font-size:1rem;line-height:1.48;font-weight:750}.warmup-options{margin:0;padding:0;list-style:none;display:grid;gap:5px;color:#4e637b;font-size:.94rem}.warmup-options li{padding:5px 9px;border-radius:8px;background:#f1f6fc}.show-key{margin-top:12px;padding:8px 13px;border:1px solid #9bb9dc;border-radius:9px;background:#eaf3ff;color:#174b91;font-weight:750}.show-key:hover{background:#dcecff}.answer-key{margin:10px 0 0;padding:10px 12px;border-left:4px solid #27a26b;border-radius:5px;background:#ecfbf3;color:#17633f;font-weight:800}.answer-key[hidden]{display:none}
+    .bottombar{position:fixed;z-index:5;bottom:0;left:0;right:0;min-height:96px;padding:14px 1.8%;background:#eef5ffed;border-top:1px solid #dce7f3;backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px}.nav-btn,.select-wrap select{height:68px;border:1px solid #d2dce8;border-radius:18px;background:#fff;color:#183550;padding:0 22px;font-size:clamp(14px,1.45vw,23px);font-weight:750;white-space:nowrap}.nav-btn:disabled{opacity:.42;cursor:not-allowed}.nav-btn.primary{background:var(--blue);border-color:var(--blue);color:white}.select-wrap{flex:1;min-width:180px;max-width:300px}.select-wrap select{width:100%;font-weight:500}.spacer{flex:1}.nav-btn.soft{background:#fff}.nav-btn.active{background:#dcecff;border-color:#8db8ed}.nav-btn.notes{min-width:180px}.bottom-label{display:none}
+    .toast{position:fixed;z-index:12;bottom:112px;left:50%;transform:translateX(-50%);background:#173a66;color:white;padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 6px 20px #10294b35;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    dialog{border:0;border-radius:20px;padding:24px;width:min(420px,calc(100vw - 32px));box-shadow:0 18px 60px #0d254655;color:var(--ink)}dialog::backdrop{background:#10294b88}.dialog-title{margin:0 0 14px;color:var(--navy)}.dialog-field{display:grid;gap:8px;margin:14px 0}.dialog-field input{padding:12px;border:1px solid var(--line);border-radius:10px}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.dialog-actions button{padding:10px 14px;border:0;border-radius:10px;font-weight:750}.dialog-actions .confirm{background:var(--blue);color:#fff}.dialog-actions .cancel{background:#eaf0f7;color:var(--ink)}
+    @media(max-width:1080px){.topbar{flex-wrap:wrap;gap:12px;padding:14px 18px}.brand{min-width:100%;flex:1}.brand-mark{width:58px;height:58px}.brand-subtitle{margin-top:7px}.toolbar{width:100%;justify-content:center;gap:8px}.control{height:54px;border-radius:14px;padding:0 12px}.control.icon{min-width:50px}.timer{min-width:78px}.bottombar{gap:8px;padding:10px}.nav-btn,.select-wrap select{height:56px;border-radius:14px;padding:0 13px}.nav-btn.notes{min-width:0}.workspace{padding-bottom:100px}}
+    @media(max-width:680px){.brand-title{font-size:17px}.brand-subtitle{font-size:11px}.toolbar{overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.control.full{font-size:13px}.control.start{min-width:100px}.bottombar{flex-wrap:wrap;justify-content:center;min-height:118px}.nav-btn,.select-wrap select{font-size:14px;height:46px}.select-wrap{max-width:none;flex:1 1 38%}.spacer{display:none}.nav-btn.soft{flex:1 1 28%}.nav-btn.notes{flex:1 1 28%}.workspace{padding:18px 14px 140px}.lesson-card{min-height:360px}.warmup-grid{grid-template-columns:1fr;max-height:58vh}.warmup-question{padding:15px}.bottom-label{display:inline}.utility-panel{bottom:128px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div class="brand-copy">
+        <div class="brand-title">MIXED TYPE ESSAY</div>
+        <div class="brand-subtitle">WRITING LESSON · CLASSROOM EDITION</div>
+      </div>
+    </div>
+    <div class="toolbar" aria-label="Class controls">
+      <div class="timer" id="timer" aria-live="polite">00:00</div>
+      <button class="control start" id="startBtn" type="button">▶ Start</button>
+      <button class="control icon" id="timerResetBtn" type="button" aria-label="Reset timer" title="Reset timer">↻</button>
+      <button class="control" id="setBtn" type="button">Set</button>
+      <button class="control" id="teamsBtn" type="button">Teams</button>
+      <button class="control icon" id="smallerBtn" type="button" aria-label="Decrease text size" title="Decrease text size">A−</button>
+      <button class="control icon" id="largerBtn" type="button" aria-label="Increase text size" title="Increase text size">A+</button>
+      <button class="control icon" id="menuBtn" type="button" aria-label="Open menu" title="Menu">☰</button>
+      <button class="control full" id="fullscreenBtn" type="button">⛶ Full screen</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+      <section class="lesson-card" id="lessonCard" aria-live="polite">
+      <div class="eyebrow" id="slideNumber">SLIDE 1</div>
+      <h1 class="slide-title" id="slideTitle">Mixed Type Essay</h1>
+      <p class="slide-placeholder" id="slideDescription" hidden></p>
+      <div id="slideCanvas" hidden></div>
+    </section>
+  </main>
+
+  <aside class="utility-panel" id="panel" aria-live="polite">
+    <div class="panel-head"><span id="panelTitle">Panel</span><button class="panel-close" id="panelClose" aria-label="Close panel">×</button></div>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+
+  <nav class="bottombar" aria-label="Slide navigation">
+    <button class="nav-btn" id="previousBtn" type="button">← Previous</button>
+    <button class="nav-btn primary" id="nextBtn" type="button">Next →</button>
+    <label class="select-wrap"><select id="slideSelect" aria-label="Choose slide"></select></label>
+    <div class="spacer"></div>
+    <button class="nav-btn soft" id="hintsBtn" type="button">Show hints</button>
+    <button class="nav-btn soft" id="resetSlideBtn" type="button">↻ Reset slide</button>
+    <button class="nav-btn soft notes" id="notesBtn" type="button">Teacher notes</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="setDialog">
+    <h2 class="dialog-title">Set lesson timer</h2>
+    <label class="dialog-field">Minutes<input id="minutesInput" type="number" min="0" max="999" value="0"></label>
+    <label class="dialog-field">Seconds<input id="secondsInput" type="number" min="0" max="59" value="0"></label>
+    <div class="dialog-actions"><button class="cancel" data-close="setDialog" type="button">Cancel</button><button class="confirm" id="saveTimerBtn" type="button">Set timer</button></div>
+  </dialog>
+  <dialog id="teamsDialog">
+    <h2 class="dialog-title">Set up teams</h2>
+    <label class="dialog-field">Number of teams<input id="teamCountInput" type="number" min="1" max="12" value="4"></label>
+    <div class="dialog-actions"><button class="cancel" data-close="teamsDialog" type="button">Cancel</button><button class="confirm" id="createTeamsBtn" type="button">Create teams</button></div>
+  </dialog>
+</div>
+<script>
+  const slides = [
+    {title:"Mixed Type Essay", description:""},
+    {title:"Warm-up: Identify the essay focus", description:"Read each question. Choose the option that best identifies what the question asks you to discuss, then press Show Key to reveal the answer.", warmup:true}
+  ];
+  let currentSlide = 0, elapsed = 0, timerInterval = null, countdown = false, hintsVisible = false, textScale = 1, toastTimeout;
+  const $ = id => document.getElementById(id);
+  const timerEl = $("timer"), panel = $("panel"), panelTitle = $("panelTitle"), panelBody = $("panelBody");
+  const colorList = ["#dbeafe","#dcfce7","#fef3c7","#fce7f3","#ede9fe","#ffedd5","#cffafe","#fee2e2","#e0e7ff","#ecfccb","#fae8ff","#f1f5f9"];
+  const warmupQuestions = [
+    {question:"Why do more young people choose to work as freelancers?",options:["A. solutions","B. reasons","C. opinions"],answer:"B. reasons"},
+    {question:"What effects can playing video games too much have on teenagers' academic performance?",options:["A. impacts","B. solutions","C. reasons"],answer:"A. impacts"},
+    {question:"Why are many traditional crafts disappearing in modern society?",options:["A. advantages","B. reasons","C. factors"],answer:"B. reasons"},
+    {question:"What makes a good leader in the workplace?",options:["A. factors","B. disadvantages","C. reasons"],answer:"A. factors"},
+    {question:"Is living in a big city always better than living in the countryside?",options:["A. solutions","B. opinion","C. factors"],answer:"B. opinion"},
+    {question:"How can schools help students develop better time-management skills?",options:["A. advantages","B. solutions","C. impacts"],answer:"B. solutions"},
+    {question:"Many people prefer buying brand-new clothes rather than second-hand ones. Why do people have this preference? Is this a positive or negative trend? What will you write about in the two body paragraphs?",options:["A. Body 1: reasons; Body 2: opinion / positive or negative aspects","B. Body 1: solutions; Body 2: disadvantages","C. Body 1: factors; Body 2: causes"],answer:"A. Body 1: reasons; Body 2: opinion / positive or negative aspects"},
+    {question:"Remote work is becoming more common worldwide. What are the main factors driving this trend, and what impacts does it have on employees? What will you write about in the two body paragraphs?",options:["A. Body 1: opinion; Body 2: solutions","B. Body 1: factors; Body 2: impacts","C. Body 1: advantages; Body 2: reasons"],answer:"B. Body 1: factors; Body 2: impacts"},
+    {question:"More people are delaying marriage until later in life. Why is this happening? What should be done to support young families? What will you write about in the two body paragraphs?",options:["A. Body 1: impacts; Body 2: factors","B. Body 1: reasons; Body 2: solutions","C. Body 1: opinion; Body 2: advantages"],answer:"B. Body 1: reasons; Body 2: solutions"}
+  ];
+  function warmupMarkup(){return `<div class="warmup-grid">${warmupQuestions.map((item,index)=>`<article class="warmup-question"><p>${index+1}. ${item.question}</p><ul class="warmup-options">${item.options.map(option=>`<li>${option}</li>`).join("")}</ul><button class="show-key" type="button" data-question="${index}" aria-expanded="false">Show Key</button><p class="answer-key" id="answer-${index}" hidden>Answer: ${index+1}. ${item.answer}</p></article>`).join("")}</div>`}
+  function formatTime(value){const m=Math.floor(value/60),s=value%60;return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
+  function renderTimer(){timerEl.textContent=formatTime(elapsed)}
+  function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}$("startBtn").textContent="▶ Start"}
+  function toggleTimer(){if(timerInterval){stopTimer();return}$("startBtn").textContent="Ⅱ Pause";timerInterval=setInterval(()=>{if(countdown){if(elapsed>0){elapsed--;renderTimer()}else{stopTimer();notify("Timer finished")}}else{elapsed++;renderTimer()}},1000)}
+  function setTimer(seconds){stopTimer();elapsed=Math.max(0,seconds);countdown=elapsed>0;renderTimer()}
+  function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove("show"),2200)}
+  function openPanel(title,content){panelTitle.textContent=title;panelBody.innerHTML=content;panel.classList.add("open")}
+  function closePanel(){panel.classList.remove("open")}
+  function renderSlide(){const slide=slides[currentSlide];$("slideNumber").textContent=`SLIDE ${currentSlide+1} / ${slides.length}`;$("slideTitle").textContent=slide.title;$("slideDescription").textContent=slide.warmup?slide.description:"";$("slideDescription").hidden=!slide.warmup;$("lessonCard").classList.toggle("warmup-active",Boolean(slide.warmup));const canvas=$("slideCanvas");canvas.hidden=!slide.warmup;if(slide.warmup){canvas.innerHTML=warmupMarkup()}else{canvas.innerHTML=""}$("previousBtn").disabled=currentSlide===0;$("nextBtn").disabled=currentSlide===slides.length-1;$("slideSelect").value=String(currentSlide);$("hintsBtn").classList.toggle("active",hintsVisible);$("hintsBtn").textContent=hintsVisible?"Hide hints":"Show hints";closePanel()}
+  function changeSlide(index){currentSlide=Math.min(slides.length-1,Math.max(0,index));hintsVisible=false;renderSlide()}
+  function buildSelect(){const select=$("slideSelect");select.innerHTML="";slides.forEach((slide,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=`${i+1}. ${slide.title}`;select.append(option)})}
+  $("startBtn").addEventListener("click",toggleTimer);
+  $("timerResetBtn").addEventListener("click",()=>{stopTimer();elapsed=0;countdown=false;renderTimer();notify("Timer reset")});
+  $("setBtn").addEventListener("click",()=>$("setDialog").showModal());
+  $("saveTimerBtn").addEventListener("click",()=>{const m=Math.max(0,Number($("minutesInput").value)||0),s=Math.min(59,Math.max(0,Number($("secondsInput").value)||0));setTimer(m*60+s);$("setDialog").close();notify("Timer set")});
+  $("teamsBtn").addEventListener("click",()=>$("teamsDialog").showModal());
+  $("createTeamsBtn").addEventListener("click",()=>{const n=Math.max(1,Math.min(12,Number($("teamCountInput").value)||1));const chips=Array.from({length:n},(_,i)=>`<span class="team-chip" style="background:${colorList[i]}">Team ${i+1}</span>`).join("");$("teamsDialog").close();openPanel("Teams",`<div>Team groups are ready to use.</div><div class="team-list">${chips}</div>`)});
+  $("smallerBtn").addEventListener("click",()=>{textScale=Math.max(.85,+(textScale-.05).toFixed(2));document.documentElement.style.setProperty("--scale",textScale);notify("Text size decreased")});
+  $("largerBtn").addEventListener("click",()=>{textScale=Math.min(1.3,+(textScale+.05).toFixed(2));document.documentElement.style.setProperty("--scale",textScale);notify("Text size increased")});
+  $("menuBtn").addEventListener("click",()=>openPanel("Class menu",`<div class="menu-list"><button class="menu-item" data-action="timer">Open timer settings</button><button class="menu-item" data-action="teams">Set up teams</button><button class="menu-item" data-action="reset">Reset current slide</button></div>`));
+  panel.addEventListener("click",e=>{const action=e.target.dataset.action;if(!action)return;closePanel();if(action==="timer")$("setDialog").showModal();if(action==="teams")$("teamsDialog").showModal();if(action==="reset")resetSlide()});
+  $("fullscreenBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{notify("Full screen is unavailable in this browser")}});
+  document.addEventListener("fullscreenchange",()=>{$("fullscreenBtn").textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen"});
+  $("previousBtn").addEventListener("click",()=>changeSlide(currentSlide-1));$("nextBtn").addEventListener("click",()=>changeSlide(currentSlide+1));$("slideSelect").addEventListener("change",e=>changeSlide(Number(e.target.value)));
+  $("hintsBtn").addEventListener("click",()=>{hintsVisible=!hintsVisible;$("hintsBtn").classList.toggle("active",hintsVisible);$("hintsBtn").textContent=hintsVisible?"Hide hints":"Show hints";if(hintsVisible)openPanel("Hints","Hints for this activity will be added with the lesson content.");else closePanel()});
+  function resetSlide(){hintsVisible=false;closePanel();notify("Current slide reset")}
+  $("resetSlideBtn").addEventListener("click",resetSlide);
+  $("notesBtn").addEventListener("click",()=>openPanel("Teacher notes","Teacher notes for this slide will be added with the lesson content."));
+  $("slideCanvas").addEventListener("click",event=>{const button=event.target.closest("[data-question]");if(!button)return;const answer=$("answer-"+button.dataset.question);answer.hidden=!answer.hidden;button.textContent=answer.hidden?"Show Key":"Hide Key";button.setAttribute("aria-expanded",String(!answer.hidden))});
+  $("panelClose").addEventListener("click",closePanel);
+  document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>$(button.dataset.close).close()));
+  document.querySelectorAll("dialog").forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()}));
+  buildSelect();renderSlide();renderTimer();
+</script>
+</body>
+</html>
